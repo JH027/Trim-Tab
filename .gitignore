@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# trim-tab: local database and SQLite sidecar files
+*.db
+*.db-*
+
+# personal expense spreadsheets
+*.csv
+*.xlsx
+*.xls
