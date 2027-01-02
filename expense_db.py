@@ -1,6 +1,7 @@
 from contextlib import closing
 import sqlite3
 from expense_import import COLUMNS
+import pandas as pd
 
 
 def init_db(db_path):
