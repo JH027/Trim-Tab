@@ -26,3 +26,14 @@ def save_expenses(db_path, df, replace=False):
             "INSERT INTO expenses (date, category, place, amount) VALUES (?, ?, ?, ?)",
             rows,
         )
+
+def load_expenses(db_path):
+    with closing(sqlite3.connect(db_path)) as conn:
+        return pd.read_sql_query("""
+            SELECT date AS Date,
+                   category AS Category,
+                   place AS Place,
+                   amount AS Amount
+            FROM expenses
+            ORDER BY date DESC, id DESC
+        """, conn)
