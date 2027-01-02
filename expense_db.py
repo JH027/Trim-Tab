@@ -1,5 +1,6 @@
 from contextlib import closing
 import sqlite3
+from expense_import import COLUMNS
 
 
 def init_db(db_path):
@@ -13,3 +14,15 @@ def init_db(db_path):
                 amount REAL NOT NULL
             )
         """)
+
+def save_expenses(db_path, df, replace=False):
+    rows = df[COLUMNS].itertuples(index=False, name=None)
+
+    with closing(sqlite3.connect(db_path)) as conn, conn:
+        if replace:
+            conn.execute("DELETE FROM expenses")
+
+        conn.executemany(
+            "INSERT INTO expenses (date, category, place, amount) VALUES (?, ?, ?, ?)",
+            rows,
+        )
